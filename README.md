@@ -47,13 +47,13 @@ Countries and territories
 {% endcolumn %}
 
 {% column %}
-#### 26,255
+#### 26,256
 
 Schools
 {% endcolumn %}
 
 {% column %}
-#### 10,043,128
+#### 10,055,193
 
 Measurements
 {% endcolumn %}
