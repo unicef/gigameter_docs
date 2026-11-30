@@ -108,7 +108,7 @@ What does success look like?\
 \
 **Self-hosting** — If data residency requirements apply, is the government considering self-hosting the Giga Meter backend? Self-hosting requires a dedicated technical team (TypeScript, PostgreSQL, Linux DevOps) and two servers. See [Self-Hosting Giga Meter](../technical-reference/self-hosting.md) for full requirements.\
 \
-**Network reachability** — Have the required network destinations been confirmed open in school and ministry firewalls? See [Network Destinations & Firewall Configuration](../technical-reference/network-destinations.md).
+**Network reachability** — Have the required network destinations been confirmed open in school and ministry firewalls? See [Network Destinations & Firewall Configuration](../../technical-reference/network-destinations.md).
 {% endhint %}
 
 ***

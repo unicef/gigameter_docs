@@ -23,7 +23,7 @@ To install Giga Meter, the computer must meet these minimum requirements:
 
 **How many computers per school?**
 
-One computer is enough to get started - a single computer that stays on during school hours will keep your school reporting. You can register up to 5 computers per school; more computers give more frequent measurements and a backup if one is switched off.
+One computer is enough to get started - a single computer that stays on during school hours will keep your school reporting. You can register up to 3 computers per school; more computers give more frequent measurements and a backup if one is switched off.
 {% endcolumn %}
 
 {% column %}

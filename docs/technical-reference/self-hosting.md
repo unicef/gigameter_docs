@@ -39,4 +39,4 @@ Once prerequisites are in place:
 ### Related pages
 
 * [Deployment Blueprint](../deployment/deployment-blueprint.md) — includes questions to answer before committing to a deployment model
-* [Network Destinations & Firewall Configuration](network-destinations.md) — required endpoints for the hosted backend
+* [Network Destinations & Firewall Configuration](../../technical-reference/network-destinations.md) — required endpoints for the hosted backend
