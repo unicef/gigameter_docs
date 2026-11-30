@@ -2,7 +2,7 @@
 
 <!-- release-start:v2.0.4 -->
 {% hint style="info" %}
-**Giga Meter 2.0.4 — 2026-11-19**
+**Giga Meter 2.0.4 — 2026-11-30**
 
 Giga Meter can now run more reliable speed tests and Ping checks, and makes it easier to register your school. The app is also now available in Tajik, and includes improved Uzbek translations.
 
