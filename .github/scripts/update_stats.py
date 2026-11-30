@@ -1,6 +1,7 @@
 """
-Daily stats updater for giga-meter-docs README.md.
-Fetches live counts from the Giga Meter API and regenerates the country flag grid PNG.
+Daily stats updater for giga-meter-docs.
+Fetches live counts from the Giga Meter API and regenerates the country flag grid PNG,
+which carries the country and school counts. README.md is not edited.
 Renders at 2x resolution (1440px wide) for crisp display on retina screens.
 
 --- Release notes style guide ---
@@ -24,9 +25,9 @@ Rules:
 
 import concurrent.futures
 import io
+import json
 import math
 import os
-import re
 import sys
 
 import requests
@@ -34,9 +35,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 API_BASE = "https://meter.giga.global"
 
-README_PATH = "README.md"
 GRID_PATH = ".gitbook/assets/country-grid.png"
 CODES_PATH = ".gitbook/assets/country-codes.txt"  # cached country list for change detection
+STATS_PATH = ".gitbook/assets/deployment-stats.json"  # cached counts shown in the grid image
 
 # Brand colours
 GIGA_BLUE     = (39, 122, 255)   # #277AFF
@@ -111,23 +112,21 @@ def fetch_countries() -> list[dict]:
 
 # ── Change detection ─────────────────────────────────────────────────────────
 
-def read_current_stats() -> tuple[int, int, int] | None:
-    """Parse the stats block in README. Returns (countries, schools, measurements) or None."""
+def read_current_stats() -> tuple[int, int] | None:
+    """Counts last drawn into the grid image: (countries, schools), or None."""
     try:
-        with open(README_PATH, "r", encoding="utf-8") as f:
-            content = f.read()
-        m_c = re.search(r"#### ([\d,]+)\n\nCountries", content)
-        m_s = re.search(r"#### ([\d,]+)\n\nSchools", content)
-        m_m = re.search(r"#### ([\d,]+)\n\nMeasurements", content)
-        if m_c and m_s and m_m:
-            return (
-                int(m_c.group(1).replace(",", "")),
-                int(m_s.group(1).replace(",", "")),
-                int(m_m.group(1).replace(",", "")),
-            )
+        with open(STATS_PATH, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return (int(d["countries"]), int(d["schools"]))
     except Exception:
-        pass
-    return None
+        return None
+
+
+def save_current_stats(countries_count: int, schools_count: int, measurements_count: int) -> None:
+    with open(STATS_PATH, "w", encoding="utf-8") as f:
+        json.dump({"countries": countries_count, "schools": schools_count,
+                   "measurements": measurements_count}, f, indent=2)
+        f.write("\n")
 
 
 def read_cached_codes() -> set[str]:
@@ -170,14 +169,14 @@ def round_corners(img: Image.Image, radius: int) -> Image.Image:
 
 # ── Country grid ─────────────────────────────────────────────────────────────
 
-def generate_grid(countries: list[dict], countries_count: int = 0) -> Image.Image:
+def generate_grid(countries: list[dict], countries_count: int = 0, schools_count: int = 0) -> Image.Image:
     countries_sorted = sorted(countries, key=lambda c: c.get("name", ""))
     n = len(countries_sorted)
 
     # Layout
     OUTER_H = 44          # left/right outer margin
     OUTER_V = 28          # top/bottom outer margin
-    LEFT_COL_W = 260      # text column width
+    LEFT_COL_W = 330      # text column width
     COL_GAP = 32          # gap between text col and flags
     RIGHT_PAD = 32
     GRID_ROWS = 4
@@ -196,31 +195,26 @@ def generate_grid(countries: list[dict], countries_count: int = 0) -> Image.Imag
     img = Image.new("RGB", (CANVAS_W, total_h), GIGA_BLUE)
     draw = ImageDraw.Draw(img)
 
-    # Left column: three-line label "Deployed in / X countries / and territories"
+    # Left column: "Deployed in / X countries / and territories, / across N schools"
     label = countries_count if countries_count else n
-    line1, line2, line3 = "Deployed in", f"{label} countries", "and territories"
+    lines = ["Deployed in", f"{label} countries", "and territories,"]
+    if schools_count:
+        lines.append(f"across {schools_count:,} schools")
     font_size = 56
-    font = load_font(font_size, bold=True)
-    while font_size > 18:
+    while True:
         font = load_font(font_size, bold=True)
-        w1 = draw.textbbox((0, 0), line1, font=font)[2]
-        w2 = draw.textbbox((0, 0), line2, font=font)[2]
-        w3 = draw.textbbox((0, 0), line3, font=font)[2]
-        if max(w1, w2, w3) <= LEFT_COL_W:
+        widest = max(draw.textbbox((0, 0), t, font=font)[2] for t in lines)
+        if widest <= LEFT_COL_W or font_size <= 18:
             break
         font_size -= 2
 
-    b1 = draw.textbbox((0, 0), line1, font=font)
-    b2 = draw.textbbox((0, 0), line2, font=font)
-    b3 = draw.textbbox((0, 0), line3, font=font)
-    h1, h2, h3 = b1[3] - b1[1], b2[3] - b2[1], b3[3] - b3[1]
-    line_gap = 6
-    text_total_h = h1 + line_gap + h2 + line_gap + h3
-    text_y = (total_h - text_total_h) // 2
-
-    draw.text((OUTER_H, text_y), line1, font=font, fill=WHITE)
-    draw.text((OUTER_H, text_y + h1 + line_gap), line2, font=font, fill=WHITE)
-    draw.text((OUTER_H, text_y + h1 + line_gap + h2 + line_gap), line3, font=font, fill=WHITE)
+    # Fixed line height so every line is evenly spaced, whatever its letters
+    ascent, descent = font.getmetrics()
+    line_h = int((ascent + descent) * 1.08)
+    y = (total_h - line_h * len(lines)) // 2
+    for t in lines:
+        draw.text((OUTER_H, y), t, font=font, fill=WHITE)
+        y += line_h
 
     # Fetch all flags in parallel
     codes = [c.get("code", "") for c in countries_sorted]
@@ -247,68 +241,6 @@ def generate_grid(countries: list[dict], countries_count: int = 0) -> Image.Imag
     return img
 
 
-# ── README updater ───────────────────────────────────────────────────────────
-
-STATS_MARKED = re.compile(r"<!-- stats-start -->.*?<!-- stats-end -->", re.DOTALL)
-# GitBook drops HTML comments when it writes README.md, so the markers can vanish
-# after any edit in the GitBook editor. Fall back to the bare columns block that
-# holds the three counts, and re-wrap it in markers.
-STATS_BARE = re.compile(
-    r"\{% columns %\}\s*\{% column %\}\s*#### [\d,]+\s*\n\s*Countries.*?"
-    r"Measurements\s*\{% endcolumn %\}\s*\{% endcolumns %\}",
-    re.DOTALL,
-)
-COUNTRIES_LABEL = "Countries and territories"
-
-
-def update_readme(countries_count: int, schools_count: int, measurements_count: int) -> None:
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    stats_block = (
-        "<!-- stats-start -->\n"
-        "{% columns %}\n"
-        "{% column %}\n"
-        f"#### {countries_count:,}\n\n"
-        f"{COUNTRIES_LABEL}\n"
-        "{% endcolumn %}\n\n"
-        "{% column %}\n"
-        f"#### {schools_count:,}\n\n"
-        "Schools\n"
-        "{% endcolumn %}\n\n"
-        "{% column %}\n"
-        f"#### {measurements_count:,}\n\n"
-        "Measurements\n"
-        "{% endcolumn %}\n"
-        "{% endcolumns %}\n"
-        "<!-- stats-end -->"
-    )
-
-    updated, n = STATS_MARKED.subn(lambda _: stats_block, content, count=1)
-    if n == 0:
-        updated, n = STATS_BARE.subn(lambda _: stats_block, content, count=1)
-        if n:
-            print("  Stats markers were missing; re-inserted them around the stats block.")
-    if n == 0:
-        print("ERROR: stats block not found in README.md (no markers and no columns block).", file=sys.stderr)
-        sys.exit(1)
-
-    # The grid image path is fixed (GRID_PATH); only rewrite it if markers exist.
-    updated = re.sub(
-        r"<!-- country-grid-start -->.*?<!-- country-grid-end -->",
-        f"<!-- country-grid-start -->\n![]({GRID_PATH})\n<!-- country-grid-end -->",
-        updated, flags=re.DOTALL,
-    )
-
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(updated)
-
-    if read_current_stats() != (countries_count, schools_count, measurements_count):
-        print("ERROR: README.md was written but the new counts are not in it.", file=sys.stderr)
-        sys.exit(1)
-    print(f"  README updated: {countries_count} countries, {schools_count:,} schools, {measurements_count:,} measurements")
-
-
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -325,11 +257,11 @@ def main() -> None:
     current_stats = read_current_stats()
     current_codes = read_cached_codes()
     new_codes = {c.get("code", "").upper() for c in countries if c.get("code")}
-    stats_unchanged = current_stats == (countries_count, schools_count, measurements_count)
+    stats_unchanged = current_stats == (countries_count, schools_count)
     codes_unchanged = current_codes == new_codes
 
     if stats_unchanged and codes_unchanged:
-        print("No changes detected — skipping grid regeneration and README update.")
+        print("No changes detected — skipping grid regeneration.")
         return
 
     if not codes_unchanged:
@@ -341,14 +273,13 @@ def main() -> None:
             print(f"  Countries removed: {sorted(removed)}")
 
     print("Generating country grid image...")
-    grid_img = generate_grid(countries, countries_count)
+    grid_img = generate_grid(countries, countries_count, schools_count)
     os.makedirs(".gitbook/assets", exist_ok=True)
     grid_img.save(GRID_PATH, "PNG", optimize=True)
     save_cached_codes(countries)
     print(f"  Saved: {GRID_PATH} ({grid_img.size[0]}×{grid_img.size[1]}px)")
 
-    print("Updating README.md...")
-    update_readme(countries_count, schools_count, measurements_count)
+    save_current_stats(countries_count, schools_count, measurements_count)
 
     print("Done.")
 

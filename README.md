@@ -34,31 +34,8 @@ Giga Meter is an open-source desktop application that measures the quality of a 
 {% endcolumn %}
 {% endcolumns %}
 
-Giga Meter is active in:
-
 ![](.gitbook/assets/country-grid.png)
 
-<!-- stats-start -->
-{% columns %}
-{% column %}
-#### 43
-
-Countries and territories
-{% endcolumn %}
-
-{% column %}
-#### 26,256
-
-Schools
-{% endcolumn %}
-
-{% column %}
-#### 10,055,193
-
-Measurements
-{% endcolumn %}
-{% endcolumns %}
-<!-- stats-end -->
 
 ***
 
