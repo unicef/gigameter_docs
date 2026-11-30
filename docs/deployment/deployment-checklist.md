@@ -24,7 +24,7 @@ For the full installation campaign guide, see the [Government Onboarding Guide](
 Send each participating school the following at least 48 hours before the session:
 
 1. **Session details** - date, time, format (in-person / virtual), and link or location
-2. **Pre-session task** - identify at least one Windows computer to run Giga Meter (up to 5 can be registered per school). It should be used daily and connected exclusively to the school's internet
+2. **Pre-session task** - identify at least one Windows computer to run Giga Meter (up to 3 can be registered per school). It should be used daily and connected exclusively to the school's internet
 3. **School ID** - confirm the official school ID they will use during registration
 4. **Download link** - ask schools to download the installer in advance from [meter.giga.global](https://meter.giga.global/) to save time during the session
 5. **Support channel** - share the WhatsApp group link, hotline, or email address schools will use for post-session support

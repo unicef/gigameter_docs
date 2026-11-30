@@ -90,7 +90,7 @@ For each school, confirm:
 * [ ] **Admin rights to install software** - the person installing can approve the installation
 * [ ] **School internet connection** is functional and stable enough to complete an installation
 
-One computer per school is enough to get started. You can register up to 5 computers. More computers mean more frequent measurements and redundancy if one is switched off or decommissioned.
+One computer per school is enough to get started. You can register up to 3 computers. More computers mean more frequent measurements and redundancy if one is switched off or decommissioned.
 
 **Common blockers**
 
