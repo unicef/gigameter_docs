@@ -51,9 +51,9 @@ Before the first measurement runs, the computer is registered to a specific scho
 
 This enables three things:
 
-**Geolocation validation.** Computer coordinates are recorded on every test. If the computer is more than 500m from the registered school's location, the measurement is flagged. This guards against data from misregistered or relocated computers.
+**Geolocation validation.** Computer coordinates are recorded on every test. If the computer is more than 500 m from the registered school's location, or its location is only accurate to more than 500 m, the measurement is flagged. This guards against data from misregistered or relocated computers.
 
-**Multi-computer coordination.** One computer is enough for a school to report, but up to 5 Giga Meter installations can be registered to the same school. Multiple computers measure independently, which makes the school's data more robust and reduces gaps when a computer is off.
+**Multi-computer coordination.** One computer is enough for a school to report, but up to 3 Giga Meter installations can be registered to the same school. Multiple computers measure independently, which makes the school's data more robust and reduces gaps when a computer is off.
 
 **Persistent school history.** Because measurements are tied to a school ID rather than a computer, the record survives computer replacements. A school's connectivity history is preserved when hardware changes.
 
@@ -78,7 +78,7 @@ Every measurement syncs to Giga Maps, APIs and analytics dashboards automaticall
 | Who initiates the test             |                         Automated, fixed schedule                        |            User           |
 | Frequency                          |                 4 speed tests + up to 48 ping checks/day                 |         On demand         |
 | Tied to a school record            |                                    Yes                                   |             No            |
-| Geolocation validation             | Facility geolocation validation (flagged if >4km from registered school) |             No            |
+| Geolocation validation             | Facility geolocation validation (flagged if >500 m from registered school, or location accuracy worse than 500 m) |             No            |
 | School metadata                    |              Country, admin levels, education level, Giga ID             |             No            |
 | Measures public internet (off-net) |                                    Yes                                   |            Yes            |
 | Background operation               |                        Yes, no user action needed                        |             No            |
