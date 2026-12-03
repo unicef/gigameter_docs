@@ -253,7 +253,7 @@ Not everything pre-rewrite was marketing - and it's worth naming what already ma
 
 > "Tests run against the nearest available M-Lab server, measuring the connection to the public internet - not local network speed to the router."
 
-> "Geolocation validation: Measurements are automatically flagged if the device is more than 4km from the registered school location, or if GPS accuracy falls below 500m."
+> "Geolocation validation: Measurements are automatically flagged if the device is more than 500 m from the registered school location, or if GPS accuracy falls below 500m."
 
 Define-by-contrast, exact thresholds, mechanism-first - already on-voice. A tone pass is surgical: it removes the pitch layer and leaves substance untouched. If a rewrite is churning sentences like these, it has overshot.
 
