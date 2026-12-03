@@ -53,6 +53,8 @@ This enables three things:
 
 **Geolocation validation.** Computer coordinates are recorded on every test. If the computer is more than 500 m from the registered school's location, or its location is only accurate to more than 500 m, the measurement is flagged. This guards against data from misregistered or relocated computers.
 
+<figure><img src="../../.gitbook/assets/geolocation-validation.svg" alt="Three cases: a computer within 500 m of the school with a precise location is not flagged; a computer more than 500 m away is flagged; a location accurate only to more than 500 m is flagged, even when the reported point is inside the 500 m area, because the computer could be outside it."><figcaption></figcaption></figure>
+
 **Multi-computer coordination.** One computer is enough for a school to report, but up to 3 Giga Meter installations can be registered to the same school. Multiple computers measure independently, which makes the school's data more robust and reduces gaps when a computer is off.
 
 **Persistent school history.** Because measurements are tied to a school ID rather than a computer, the record survives computer replacements. A school's connectivity history is preserved when hardware changes.

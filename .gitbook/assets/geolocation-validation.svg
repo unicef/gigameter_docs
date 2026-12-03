@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" role="img" aria-labelledby="t d">
+  <title id="t">How Giga Meter flags a measurement's location</title>
+  <desc id="d">Three cases. A computer within 500 metres of the registered school with a precise location is not flagged. A computer more than 500 metres away is flagged. A computer whose location is only accurate to more than 500 metres is flagged, even if the reported point is inside the 500 metre area, because it could be outside it.</desc>
+  <defs>
+    <style>
+      text { font-family: "Open Sans", "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2937; }
+      .cap  { font-size: 13px; }
+      .head { font-size: 14px; font-weight: 700; }
+      .ok   { fill: #0F8A5F; }
+      .bad  { fill: #C2361F; }
+      .lab  { font-size: 11px; fill: #4B5563; }
+      .ring { fill: #277AFF; fill-opacity: 0.07; stroke: #277AFF; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .acc-ok  { fill: #0F8A5F; fill-opacity: 0.15; stroke: #0F8A5F; stroke-width: 1; }
+      .acc-bad { fill: #C2361F; fill-opacity: 0.12; stroke: #C2361F; stroke-width: 1; stroke-dasharray: 3 3; }
+    </style>
+    <symbol id="school" viewBox="-12 -14 24 24">
+      <path d="M0 -12 L11 -4 L11 9 L-11 9 L-11 -4 Z" fill="#277AFF"/>
+      <rect x="-3" y="1" width="6" height="8" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="pc" viewBox="-10 -8 20 16">
+      <rect x="-9" y="-7" width="18" height="11" rx="1.5" fill="#1F2937"/>
+      <rect x="-4" y="5" width="8" height="2" fill="#1F2937"/>
+    </symbol>
+  </defs>
+
+  <rect width="780" height="360" fill="#FFFFFF"/>
+
+  <!-- Panel 1: within 500 m, precise -->
+  <g transform="translate(130,135)">
+    <circle class="ring" r="80"/>
+    <line x1="0" y1="0" x2="-80" y2="0" stroke="#277AFF" stroke-width="1"/>
+    <text class="lab" x="-40" y="-6" text-anchor="middle">500 m</text>
+    <circle class="acc-ok" cx="42" cy="32" r="13"/>
+    <use href="#pc" x="32" y="24" width="20" height="16"/>
+    <use href="#school" x="-12" y="-14" width="24" height="24"/>
+  </g>
+  <text class="head ok" x="130" y="292" text-anchor="middle">Not flagged</text>
+  <text class="cap" x="130" y="312" text-anchor="middle">Within 500 m of the school,</text>
+  <text class="cap" x="130" y="329" text-anchor="middle">location accurate to 500 m or better</text>
+
+  <line x1="260" y1="30" x2="260" y2="335" stroke="#E5E7EB"/>
+
+  <!-- Panel 2: more than 500 m away -->
+  <g transform="translate(390,135)">
+    <circle class="ring" r="80"/>
+    <line x1="0" y1="0" x2="-80" y2="0" stroke="#277AFF" stroke-width="1"/>
+    <text class="lab" x="-40" y="-6" text-anchor="middle">500 m</text>
+    <circle class="acc-ok" cx="96" cy="-58" r="12" style="fill:#C2361F;fill-opacity:0.15;stroke:#C2361F"/>
+    <use href="#pc" x="86" y="-66" width="20" height="16"/>
+    <use href="#school" x="-12" y="-14" width="24" height="24"/>
+  </g>
+  <text class="head bad" x="390" y="292" text-anchor="middle">Flagged</text>
+  <text class="cap" x="390" y="312" text-anchor="middle">Computer more than 500 m</text>
+  <text class="cap" x="390" y="329" text-anchor="middle">from the registered school</text>
+
+  <line x1="520" y1="30" x2="520" y2="335" stroke="#E5E7EB"/>
+
+  <!-- Panel 3: accuracy worse than 500 m -->
+  <g transform="translate(650,135)">
+    <circle class="ring" r="80"/>
+    <line x1="0" y1="0" x2="-80" y2="0" stroke="#277AFF" stroke-width="1"/>
+    <text class="lab" x="-40" y="-6" text-anchor="middle">500 m</text>
+    <circle class="acc-bad" cx="-8" cy="22" r="112"/>
+    <line x1="-8" y1="22" x2="71" y2="101" stroke="#C2361F" stroke-width="1"/>
+    <text x="44" y="98" style="font-size:11px;fill:#C2361F" text-anchor="end">&gt; 500 m</text>
+    <use href="#pc" x="-18" y="14" width="20" height="16"/>
+    <use href="#school" x="-12" y="-14" width="24" height="24"/>
+  </g>
+  <text class="head bad" x="650" y="292" text-anchor="middle">Flagged</text>
+  <text class="cap" x="650" y="312" text-anchor="middle">Location only accurate to more than</text>
+  <text class="cap" x="650" y="329" text-anchor="middle">500 m: the computer could be</text>
+  <text class="cap" x="650" y="346" text-anchor="middle">outside the school area</text>
+
+  <!-- Legend -->
+  <g transform="translate(20,18)">
+    <use href="#school" x="0" y="-8" width="14" height="14"/>
+    <text class="lab" x="18" y="3">Registered school</text>
+    <use href="#pc" x="125" y="-7" width="14" height="12"/>
+    <text class="lab" x="143" y="3">Computer</text>
+    <circle cx="220" cy="-1" r="6" class="acc-ok"/>
+    <text class="lab" x="231" y="3">Location accuracy</text>
+  </g>
+</svg>

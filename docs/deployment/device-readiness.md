@@ -14,7 +14,7 @@ For each school targeted for installation, confirm the following:
 
 ### Device requirements
 
-* [ ] **Windows OS** — Windows 7 or higher (desktop or laptop)
+* [ ] **Windows OS** — Windows 10 or higher (desktop or laptop)
 * [ ] **Free disk space** — at least 500 MB available
 * [ ] **Regular use** — device is used daily or near-daily (a device that is rarely powered on will collect very little data)
 * [ ] **Dedicated school connection** — device connects exclusively to the school's internet, not a mobile hotspot or personal router
