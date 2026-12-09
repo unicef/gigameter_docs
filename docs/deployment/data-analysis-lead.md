@@ -116,7 +116,7 @@ _What users cannot do:_ edit the dashboard or charts (read-only); see data from 
 
 The Giga Maps API provides programmatic access to school connectivity data, for teams that want to pull data into their own tools, build automated reports, or integrate Giga data into government systems.
 
-_Getting access:_ Request an API key on the [Giga Maps API dashboard](https://maps.giga.global/docs/explore-api). The Giga team reviews each request, usually within 1–2 business days. The steps are in the [API Reference](../technical-reference/api-reference.md).
+_Getting access:_ The Giga Meter API is public. Request an API key on the [Giga Maps API dashboard](https://maps.giga.global/docs/explore-api) and say how you will use the data; the key arrives within 2 business days. The steps are in the [API Reference](../technical-reference/api-reference.md).
 
 _What the API provides:_ school-level measurements (download speed, upload speed, latency, uptime); school metadata (location, education level, government ID); time-series data queryable by school, district, and date range; data licensed under CC BY 4.0.
 

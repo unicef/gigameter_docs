@@ -6,12 +6,12 @@ The Giga Meter API provides programmatic access to school registration records, 
 
 **Interactive explorer:** [maps.giga.global/docs/explore-api](https://maps.giga.global/docs/explore-api)
 
-**Request access:** all endpoints require an API key. To request one:
+**Request access:** the Giga Meter API is public. All endpoints require an API key, which anyone can request:
 
 1. Go to the [Giga Maps API dashboard](https://maps.giga.global/docs/explore-api) and log in.
 2. Select the Giga Meter API, open its documentation and select **Request**.
-3. Describe how you will use the data. The Giga team reviews each request, usually within 1–2 business days.
-4. Once the request is approved, the key appears under **API Keys** in the left panel, and a confirmation email arrives from gigamaps.noreply@mail.unicef.org.
+3. Say how you will use the data.
+4. Your key arrives within 2 business days. It appears under **API Keys** in the left panel, and a confirmation email arrives from gigamaps.noreply@mail.unicef.org.
 
 Each key covers the countries it was approved for. A request for another country returns `400 not authorized to access`.
 
