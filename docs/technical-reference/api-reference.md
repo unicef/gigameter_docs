@@ -254,7 +254,6 @@ Each record is one speed test from one computer at one school. Fields marked **2
 | `offline_synced` | boolean | **2.0.4+** `true` if the test could not be uploaded when it ran and was sent later from the computer's offline queue. |
 | `scheduled_slot` | string | **2.0.4+** Scheduled slot the test belongs to: `morning`, `afternoon`, `evening` or `startup`. `null` for tests started by a user. |
 | `scheduled_at` | string | **2.0.4+** Time the scheduled test was planned to run (ISO 8601, UTC). |
-| `device_name` | string | **2.0.4+** Windows computer name. |
 | `device_model` | string | **2.0.4+** Computer model as reported by Windows. Shows `Default string` when the manufacturer did not set one. |
 | `device_manufacturer` | string | **2.0.4+** Computer manufacturer as reported by Windows. Shows `Default string` when not set. |
 | `os_version` | string | **2.0.4+** Full Windows version, for example `Microsoft Windows 10 Pro 10.0.19045`. |
@@ -310,8 +309,6 @@ The M-Lab server that ran the test. Giga Meter asks M-Lab's server-selection ser
 | `ip_family` | string | IP versions available on the connection, for example `v4` (IPv4 only) or `dual` (IPv4 and IPv6). |
 | `vpn_likely` | boolean | `true` if a VPN connection appears to be active, which can change the measured speed and the provider shown. |
 | `vpn_adapter` | string | Name of the network adapter that looks like a VPN, when `vpn_likely` is `true`. |
-| `default_gateway` | string | Local address of the router the computer uses, for example `192.168.100.1`. |
-| `dns_servers` | array | DNS servers the computer uses. |
 | `net_bytes_rx` | number | Data the computer had received on its network adapter, in bytes. |
 | `net_bytes_tx` | number | Data the computer had sent on its network adapter, in bytes. |
 | `cpu_load_percent` | number | Processor load in percent. |
@@ -319,9 +316,6 @@ The M-Lab server that ran the test. Giga Meter asks M-Lab's server-selection ser
 | `disk_free_mb` | number | Free disk space in MB. |
 | `device_start_time` | string | When the computer was last started (ISO 8601, UTC). |
 | `device_uptime_seconds` | number | Seconds since the computer was last started. |
-| `machine_guid` | string | Windows identifier of the computer. |
-| `disk_serial` | string | Serial number of the computer's disk. |
-| `baseboard_serial` | string | Serial number of the computer's motherboard. Often empty or a placeholder on low-cost computers. |
 
 #### Results
 
