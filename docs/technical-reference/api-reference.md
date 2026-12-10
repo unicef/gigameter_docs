@@ -71,7 +71,6 @@ Authorization: Bearer <your-api-key>
       "country_code": "UZ",
       "is_blocked": false,
       "created_at": "2026-06-17T07:45:14.976Z",
-      "device_hardware_id": "d4ad3012-5f85-a5df-1514-04d9f5d136e8",
       "is_active": null,
       "device_id": "5863609f-f0d1-553d-9d27-639405b565a1"
     }
@@ -98,7 +97,6 @@ Each record is one Giga Meter installation registered to a school. A school with
 | `country_code` | string | ISO 3166-1 alpha-2 code of the school's country, for example `UZ`. |
 | `is_blocked` | boolean | `true` if Giga has blocked this installation from submitting measurements. |
 | `created_at` | string | When the registration reached Giga's servers (ISO 8601, UTC). |
-| `device_hardware_id` | string | Identifier of the computer itself, which stays the same when the app is reinstalled. Giga Meter uses it to restore a registration on the same computer. `null` for versions before 2.0.2. |
 | `is_active` | boolean | `false` if the user signed out of the app on this computer. `null` for versions before 2.0.2. |
 | `device_id` | string | Computer identifier from app version 2.0.2 onwards. Missing where it was not reliable on some low-cost computers. The field is omitted entirely in some records. |
 
@@ -257,7 +255,6 @@ Each record is one speed test from one computer at one school. Fields marked **2
 | `detected_location_distance` | number | Distance in metres between the school's registered location and the computer's detected location. `null` when the location could not be detected. |
 | `detected_location_accuracy` | number | How precise the computer's detected location is, in metres: the computer is within this distance of the detected point. |
 | `detected_location_is_flagged` | boolean | `true` if the computer is more than 500 m from the school, or its location is only accurate to more than 500 m. `null` when there is no location or the school has no registered coordinates. |
-| `device_hardware_id` | string | Identifier of the computer itself, which stays the same when the app is reinstalled. From version 2.0.2. |
 | `offline_synced` | boolean | **2.0.4+** `true` if the test could not be uploaded when it ran and was sent later from the computer's offline queue. |
 | `scheduled_slot` | string | **2.0.4+** Scheduled slot the test belongs to: `morning`, `afternoon`, `evening` or `startup`. `null` for tests started by a user. |
 | `scheduled_at` | string | **2.0.4+** Time the scheduled test was planned to run (ISO 8601, UTC). |
