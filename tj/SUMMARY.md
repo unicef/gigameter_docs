@@ -27,7 +27,7 @@
 ## Маълумотномаи техникӣ
 
 * [Махфият ва амният](malumotnomai-tekhnik/makhfiyat-va-amniyat.md)
-* [Танзимоти шабака ва файрвол](malumotnomai-tekhnik/tanzimoti-shabaka-va-fairvol.md)
+* [Самтҳои шабакавӣ ва танзими девори муҳофизатӣ](malumotnomai-tekhnik/tanzimoti-shabaka-va-fairvol.md)
 * [Ҷойгиркунии мустақили Giga Meter](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/README.md)
   * [Насби backend](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/nasbi-backend.md)
   * [Танзими Docker](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/tanzimi-docker.md)
