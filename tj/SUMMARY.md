@@ -17,11 +17,11 @@
 
 ## Ҷорисозӣ дар кишвар
 
-* [Дастури ҳамгироӣ барои ҳукуматҳо](orisoz-dar-kishvar/dasturi-amgiro-baroi-ukumat-o.md)
-* [Нақшаи ҷорисозӣ](orisoz-dar-kishvar/na-shai-orisoz.md)
-* [Дастури роҳбари насбкунӣ](orisoz-dar-kishvar/dasturi-ro-bari-nasbkun.md)
+* [Роҳнамои ҷалби мақомоти давлатӣ](orisoz-dar-kishvar/dasturi-amgiro-baroi-ukumat-o.md)
+* [Нақшаи ҷорӣ кардани барнома](orisoz-dar-kishvar/na-shai-orisoz.md)
+* [Роҳнамо барои масъули насби барнома](orisoz-dar-kishvar/dasturi-ro-bari-nasbkun.md)
 * [Дастури роҳбари таҳлили маълумот](orisoz-dar-kishvar/dasturi-ro-bari-ta-lili-malumot.md)
-* [Истифодаи дашборд](orisoz-dar-kishvar/istifodai-dashbord.md)
+* [Истифодаи панели идоракунӣ](orisoz-dar-kishvar/istifodai-dashbord.md)
 * [Маводи таълимӣ](orisoz-dar-kishvar/mavodi-talim.md)
 
 ## Маълумотномаи техникӣ
