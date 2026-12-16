@@ -22,7 +22,7 @@
 * [Роҳнамо барои масъули насби барнома](orisoz-dar-kishvar/dasturi-ro-bari-nasbkun.md)
 * [Дастури роҳбари таҳлили маълумот](orisoz-dar-kishvar/dasturi-ro-bari-ta-lili-malumot.md)
 * [Истифодаи панели идоракунӣ](orisoz-dar-kishvar/istifodai-dashbord.md)
-* [Маводи таълимӣ](orisoz-dar-kishvar/mavodi-talim.md)
+* [Маводи ёрирасон барои омӯзиш](orisoz-dar-kishvar/mavodi-talim.md)
 
 ## Маълумотномаи техникӣ
 
