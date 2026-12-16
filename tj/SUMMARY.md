@@ -34,7 +34,7 @@
   * [Танзими барномаи Windows](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/tanzimi-barnomai-windows.md)
   * [Санҷиши воҳидӣ](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/san-ishi-vo-id.md)
   * [Талабот ба таҳиягарон](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/talabot-ba-ta-iyagaron.md)
-  * [Талабот ба инфрасохтор](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/talabot-ba-infrasokhtor.md)
+  * [Талабот ба зерсохтор](malumotnomai-tekhnik/oigirkunii-musta-ili-giga-meter/talabot-ba-infrasokhtor.md)
 * [API (маълумотнома)](malumotnomai-tekhnik/api-malumotnoma.md)
 * [Протоколҳои андозагирӣ](malumotnomai-tekhnik/protokol-oi-andozagir.md)
 * [Асосҳои ченкунии интернет](malumotnomai-tekhnik/asos-oi-chenkunii-internet.md)
