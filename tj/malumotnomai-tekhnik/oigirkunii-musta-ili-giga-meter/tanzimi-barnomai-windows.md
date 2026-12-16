@@ -17,7 +17,7 @@
 
 ***
 
-### Қадами 1 — Насби вобастагиҳо
+### Қадами 1 - Насби вобастагиҳо
 
 Пас аз нусхабардории махзан:
 
@@ -27,7 +27,7 @@ npm install
 
 ***
 
-### Қадами 2 — Танзими тамғаи барнома
+### Қадами 2 - Танзими тамғаи барнома
 
 Ҳамаи танзимоти тамға дар файли `src/environments/environment.ts` ҷойгиранд. Онҳоро пеш аз сохтани барнома муқаррар кунед.
 
@@ -56,7 +56,7 @@ showAboutMenu: true   // show it; customise content in app.component.html (menuI
 
 ***
 
-### Қадами 3 — Сохтани барнома (build)
+### Қадами 3 - Сохтани барнома (build)
 
 Барои таҳия:
 
@@ -72,7 +72,7 @@ ionic build --prod
 
 ***
 
-### Қадами 4 — Интиқоли барномаи сохташуда ба Electron
+### Қадами 4 - Интиқоли барномаи сохташуда ба Electron
 
 ```bash
 npx cap sync @capacitor-community/electron
@@ -80,7 +80,7 @@ npx cap sync @capacitor-community/electron
 
 ***
 
-### Қадами 5 — Гузариш ба ҷузвдони Electron
+### Қадами 5 - Гузариш ба ҷузвдони Electron
 
 ```bash
 cd .\electron\
@@ -88,7 +88,7 @@ cd .\electron\
 
 ***
 
-### Қадами 6 — Сохтани файли насбкунандаи Windows
+### Қадами 6 - Сохтани файли насбкунандаи Windows
 
 ```bash
 npm run electron:make
